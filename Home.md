@@ -1,9 +1,5 @@
 Library generated from the output of [php-fhir](https://github.com/dcarbone/php-fhir).
 
-## Included Versions
-
-This library contains code generated for all 
-
 # Quick Start
 
 This library may either be used as a [composer](https://getcomposer.org) dependency, or directly.
