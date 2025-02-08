@@ -96,9 +96,8 @@ with dozens of parameters.
 
 Let's take the 
 [R4 Patient Type](https://github.com/dcarbone/php-fhir-generated/blob/main/src/DCarbone/PHPFHIRGenerated/Versions/R4/Types/FHIRResource/FHIRDomainResource/FHIRPatient.php),
-for example.  It extends `DomainResource`, which in turn extends `Resource`.  This means the `Patient` type has a
-constructor with 25 parameters!  This would be mind-numbing and awful for readability if you were to use positional
-arguments.
+for example.  It extends `DomainResource`, which in turn extends `Resource`.  Together with its local properties, the `Patient` type has a
+constructor with 25 parameters!
 
 Say you wanted to construct a simple Patient with an ID, a Language code, and a singular Name with positional arguments:
 
@@ -138,7 +137,7 @@ use DCarbone\PHPFHIRGenerated\Versions\R4\Types\FHIRResource\FHIRDomainResource\
 
 $patient = new FHIRPatient(
     id: 'patient-1',
-    langugae: 'en-us',
+    language: 'en-us',
     name: [ new FHIRHumanName('Real', 'Human') ],
 );
 ```
