@@ -33,7 +33,7 @@ Each type's `__construct` method contains a parameter to set every property of t
 properties.
 
 As an example, here is the constructor for the root 
-[R4 Resource Type](https://github.com/dcarbone/php-fhir-generated/blob/main/src/DCarbone/PHPFHIRGenerated/Versions/R4/Types/FHIRResource.php):
+[R4 Resource Type](https://github.com/dcarbone/php-fhir-generated/blob/23aa037fa89e014957705cb15edb2daf36470259/src/DCarbone/PHPFHIRGenerated/Versions/R4/Types/FHIRResource.php#L181):
 
 ```php
 <?php
