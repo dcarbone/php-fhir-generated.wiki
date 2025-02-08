@@ -138,7 +138,7 @@ use DCarbone\PHPFHIRGenerated\Versions\R4\Types\FHIRResource\FHIRDomainResource\
 $patient = new FHIRPatient(
     id: 'patient-1',
     language: 'en-us',
-    name: [ new FHIRHumanName('Real', 'Human') ],
+    name: [ new FHIRHumanName(given: ['Real'], family: 'Human') ],
 );
 ```
 
