@@ -118,7 +118,7 @@ $patient = new FHIRPatient(
     null,                                   // modifierExtension
     null,                                   // identifier
     null,                                   // active
-    [ new FHIRHumanName('Real', 'Human') ], // name
+    [ new FHIRHumanName(given: ['Real'], family: 'Human') ], // name
 );
 ```
 
