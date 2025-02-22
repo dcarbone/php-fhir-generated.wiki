@@ -33,7 +33,7 @@ use DCarbone\PHPFHIRGenerated\Versions\R4\VersionClient;
 $patient = new FHIRPatient(id: 'patient-1',
                            language: 'en-us',
                            name: [
-                               new FHIRHumanName(given: 'Real', family: 'Human')
+                               new FHIRHumanName(given: ['Real'], family: 'Human')
                            ],
                            /* other fields */);
 
