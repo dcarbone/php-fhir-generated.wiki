@@ -199,7 +199,7 @@ This rule expects the constraint to be a
 
 As described in [issue #150](https://github.com/dcarbone/php-fhir/issues/150), the regular expression pattern
 defined by the [R4](http://hl7.org/fhir/R4/datatypes.html#base64Binary) and 
-[R4B](https://hl7.org/fhir/R4B/datatypes.html#base64Binary) is not particularly efficient.  It results in a stack 
+[R4B](https://hl7.org/fhir/R4B/datatypes.html#base64Binary) `base64Binary` type is not particularly efficient.  It results in a stack 
 overflow when attempting to parse "large" values.
 
 The expression was updated to a more performant one with the [R5](https://hl7.org/fhir/R5/datatypes.html#base64Binary)
