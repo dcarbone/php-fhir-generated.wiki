@@ -1,47 +1,91 @@
-Library generated from the output of [php-fhir](https://github.com/dcarbone/php-fhir).
+# php-fhir-generated
 
-# Quick Start
+Pre-generated PHP classes for [HL7 FHIR](https://www.hl7.org/fhir/) resources, produced by
+[dcarbone/php-fhir](https://github.com/dcarbone/php-fhir).
 
-This library may either be used as a [composer](https://getcomposer.org) dependency, or directly.
+This library provides strongly-typed PHP models for every FHIR resource, element, and primitive across multiple FHIR
+versions, along with built-in serialization, validation, and an HTTP client.
 
-## Composer Dependency
+## Supported FHIR Versions
+
+| Version | FHIR Spec |
+|---------|-----------|
+| DSTU1   | v0.x      |
+| DSTU2   | v1.x      |
+| STU3    | v3.x      |
+| R4      | v4.0      |
+| R4B     | v4.3      |
+| R5      | v5.x      |
+
+## Requirements
+
+- PHP 8.1+
+- Extensions: `curl`, `dom`, `json`, `libxml`, `simplexml`, `xmlreader`, `xmlwriter`
+
+## Quick Start
+
+### Installation via Composer
 
 ```shell
-$ composer require dcarbone/php-fhir-generated
+composer require dcarbone/php-fhir-generated
 ```
-## Standalone
 
-1. Check out this repo
-2. Require the generated root autoloader: `src/DCarbone/PHPFHIRGenerated/Autoloader.php`
+### Standalone (No Composer)
 
-## Example Using R4
+1. Clone or download this repository
+2. Require the root autoloader:
+
+```php
+require __DIR__ . '/src/DCarbone/PHPFHIRGenerated/Autoloader.php';
+```
+
+### Basic Example (R4)
 
 ```php
 <?php
 
-require __DIR__ . '/src/DCarbone/PHPFHIRGenerated/Autoloader.php';
-
 use DCarbone\PHPFHIRGenerated\Client\Client;
 use DCarbone\PHPFHIRGenerated\Client\Config;
-use DCarbone\PHPFHIRGenerated\Client\ResponseFormatEnum;
+use DCarbone\PHPFHIRGenerated\Encoding\SerializeFormatEnum;
 use DCarbone\PHPFHIRGenerated\Versions\R4\Types\FHIRElement\FHIRHumanName;
 use DCarbone\PHPFHIRGenerated\Versions\R4\Types\FHIRResource\FHIRDomainResource\FHIRPatient;
 use DCarbone\PHPFHIRGenerated\Versions\R4\Version;
 use DCarbone\PHPFHIRGenerated\Versions\R4\VersionClient;
 
-// Building a new Patient
-$patient = new FHIRPatient(id: 'patient-1',
-                           language: 'en-us',
-                           name: [
-                               new FHIRHumanName(given: ['Real'], family: 'Human')
-                           ],
-                           /* other fields */);
+// Build a Patient locally
+$patient = new FHIRPatient(
+    id: 'patient-1',
+    language: 'en-us',
+    name: [
+        new FHIRHumanName(given: ['Real'], family: 'Human'),
+    ],
+);
 
-// Retrieving a patient from a server
-$clientConfig = new Config(address: 'http://your-r4-fhir-server', defaultFormat: ResponseFormatEnum::JSON);
-$baseClient = new Client($clientConfig);
-
-$client = new VersionClient($baseClient, new Version());
-
-$patient2 = $client->readOnePatient(resourceID: 'patient-2');
+// Fetch a Patient from a FHIR server
+$config = new Config(
+    address: 'https://your-r4-fhir-server',
+    defaultFormat: SerializeFormatEnum::JSON,
+);
+$client = new VersionClient(new Client($config), new Version());
+$patient = $client->readOnePatient(resourceID: 'patient-2');
 ```
+
+## Wiki Contents
+
+- **[Configuration](./Configuration)** — Version configuration, serialization and unserialization options
+- **[Constructing Types](./Constructing-Types)** — Creating FHIR resource, element, and primitive instances
+- **[Serialization](./Serialization)** — Encoding and decoding resources in JSON and XML
+- **[FHIR Client](./FHIR-Client)** — Using the built-in HTTP client to interact with FHIR servers
+- **[Resource Parsing](./Resource-Parsing)** — Automatically parsing arbitrary FHIR responses
+- **[Validation](./Validation)** — Built-in validation rules and custom rule creation
+- **[Type System](./Type-System)** — Understanding the type hierarchy and interfaces
+- **[Autoloading](./Autoloading)** — How class loading works with and without Composer
+
+## Related Projects
+
+- [dcarbone/php-fhir](https://github.com/dcarbone/php-fhir) — The generator that produces this library
+- [HL7 FHIR Specification](https://www.hl7.org/fhir/) — The FHIR standard itself
+
+## License
+
+Apache-2.0 — see [LICENSE](https://github.com/dcarbone/php-fhir-generated/blob/main/LICENSE).
