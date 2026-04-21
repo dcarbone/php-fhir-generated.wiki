@@ -24,7 +24,7 @@ $version = new Version();
 // Access version metadata
 echo $version->getName();                // "R4"
 echo $version->getFHIRSemanticVersion(); // "v4.0.1"
-echo $version->getFHIRShortVersion();    // "v4.0"
+echo $version->getFHIRShortVersion();    // "4.0"
 ```
 
 ### VersionConfig
@@ -42,7 +42,7 @@ use DCarbone\PHPFHIRGenerated\Encoding\UnserializeConfig;
 use DCarbone\PHPFHIRGenerated\Versions\VersionConfig;
 use DCarbone\PHPFHIRGenerated\Versions\R4\Version;
 
-// Configure via constructor
+// Configure via constructor, passing a VersionConfig object
 $versionConfig = new VersionConfig(
     unserializeConfig: new UnserializeConfig(jsonDecodeMaxDepth: 1024),
     serializeConfig: new SerializeConfig(rootXMLNS: 'http://hl7.org/fhir'),

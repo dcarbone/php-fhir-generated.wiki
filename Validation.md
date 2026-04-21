@@ -245,7 +245,7 @@ You can set or override validation rules on individual type instances:
 $type->_setFieldValidationRule('fieldName', 'rule_name', $constraint);
 
 // Set all rules for a field at once
-$type->_setFieldValidationRule('fieldName', [
+$type->_setFieldValidationRules('fieldName', [
     'rule_name_1' => $constraint1,
     'rule_name_2' => $constraint2,
 ]);
