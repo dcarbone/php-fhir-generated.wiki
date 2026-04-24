@@ -15,7 +15,7 @@ surface of the library changed.
 | Composer package              | `dcarbone/php-fhir-generated` `^2`                     | `dcarbone/php-fhir-generated` `^4`                                                  |
 | PSR autoload style            | PSR-0                                                  | PSR-4                                                                               |
 | FHIR versions                 | DSTU1, DSTU2, STU3, R4                                 | DSTU1, DSTU2, STU3, R4, **R4B**, **R5**                                             |
-| Root namespace                | `DCarbone<br/>\PHPFHIRGenerated\{VERSION}\`            | `DCarbone\PHPFHIRGenerated\Versions\{VERSION}\`                                     |
+| Root namespace                | `DCarbone\PHPFHIRGenerated\{VERSION}\`                 | `DCarbone\PHPFHIRGenerated\Versions\{VERSION}\`                                     |
 | Type base interface           | `PHPFHIRTypeInterface`                                 | `TypeInterface`                                                                     |
 | Constructor pattern           | Array-based `__construct($data = null)`                | Named typed arguments                                                               |
 | `jsonSerialize()` return type | `array`                                                | `\stdClass`                                                                         |
