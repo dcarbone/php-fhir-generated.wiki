@@ -9,23 +9,23 @@ surface of the library changed.
 
 ## Quick Reference
 
-| Area                          | v2                                                     | v4                                                       |
-|-------------------------------|--------------------------------------------------------|----------------------------------------------------------|
-| PHP requirement               | `>= 5.4`                                               | `^8.1`                                                   |
-| Composer package              | `dcarbone/php-fhir-generated` `^2`                     | `dcarbone/php-fhir-generated` `^4`                       |
-| PSR autoload style            | PSR-0                                                  | PSR-4                                                    |
-| FHIR versions                 | DSTU1, DSTU2, STU3, R4                                 | DSTU1, DSTU2, STU3, R4, **R4B**, **R5**                  |
-| Root namespace                | `DCarbone<br/>\PHPFHIRGenerated\{VERSION}\`            | `DCarbone\PHPFHIRGenerated\Versions\{VERSION}\`          |
-| Type base interface           | `PHPFHIRTypeInterface`                                 | `TypeInterface`                                          |
-| Constructor pattern           | Array-based `__construct($data = null)`                | Named typed arguments                                    |
-| `jsonSerialize()` return type | `array`                                                | `\stdClass`                                              |
-| JSON unserialization          | `new FHIRFoo(json_decode($json, true))`                | `FHIRFoo::jsonUnserialize($json, $config)`               |
-| XML unserialization           | `FHIRFoo::xmlUnserialize($sxe)` via `SimpleXMLElement` | `FHIRFoo::xmlUnserialize($xmlString, $config)`           |
-| Response/resource parsing     | Per-version `PHPFHIRResponseParser`                    | Static `ResourceParser::parse(VersionInterface, $input)` |
-| Built-in HTTP client          | ❌ None                                                 | ✅ `VersionClient` / `Client`                             |
-| Validation rules API          | `_getValidationRules()`                                | `_getFHIRValidationRules()` + custom rules API           |
-| Constants class               | `PHPFHIRConstants` (per version)                       | `VersionConstants` (per version) + shared `Constants`    |
-| Autoloader (standalone)       | `PHPFHIRAutoloader::init()` per version                | Single `Autoloader::register()`                          |
+| Area                          | v2                                                     | v4                                                                                  |
+|-------------------------------|--------------------------------------------------------|-------------------------------------------------------------------------------------|
+| PHP requirement               | `>= 5.4`                                               | `^8.1`                                                                              |
+| Composer package              | `dcarbone/php-fhir-generated` `^2`                     | `dcarbone/php-fhir-generated` `^4`                                                  |
+| PSR autoload style            | PSR-0                                                  | PSR-4                                                                               |
+| FHIR versions                 | DSTU1, DSTU2, STU3, R4                                 | DSTU1, DSTU2, STU3, R4, **R4B**, **R5**                                             |
+| Root namespace                | `DCarbone<br/>\PHPFHIRGenerated\{VERSION}\`            | `DCarbone\PHPFHIRGenerated\Versions\{VERSION}\`                                     |
+| Type base interface           | `PHPFHIRTypeInterface`                                 | `TypeInterface`                                                                     |
+| Constructor pattern           | Array-based `__construct($data = null)`                | Named typed arguments                                                               |
+| `jsonSerialize()` return type | `array`                                                | `\stdClass`                                                                         |
+| JSON unserialization          | `new FHIRFoo(json_decode($json, true))`                | `FHIRFoo::jsonUnserialize($json)` or `FHIRFoo::jsonUnserialize(json_decode($json))` |
+| XML unserialization           | `FHIRFoo::xmlUnserialize($sxe)` via `SimpleXMLElement` | `FHIRFoo::xmlUnserialize($xmlString, $config)`                                      |
+| Response/resource parsing     | Per-version `PHPFHIRResponseParser`                    | Static `ResourceParser::parse(VersionInterface, $input)`                            |
+| Built-in HTTP client          | ❌ None                                                 | ✅ `VersionClient` / `Client`                                                        |
+| Validation rules API          | `_getValidationRules()`                                | `_getFHIRValidationRules()` + custom rules API                                      |
+| Constants class               | `PHPFHIRConstants` (per version)                       | `VersionConstants` (per version) + shared `Constants`                               |
+| Autoloader (standalone)       | `PHPFHIRAutoloader::init()` per version                | Single `Autoloader::register()`                                                     |
 
 ---
 
@@ -86,12 +86,12 @@ DCarbone\PHPFHIRGenerated\Versions\{VERSION}\Types\{path\to\FHIRType}
 Shared infrastructure (interfaces, encoders, client, validation) moved to top-level namespaces that are no longer
 version-specific:
 
-| v2 namespace | v4 namespace |
-|---|---|
-| `DCarbone\PHPFHIRGenerated\R4\PHPFHIRTypeInterface` | `DCarbone\PHPFHIRGenerated\Types\TypeInterface` |
+| v2 namespace                                                    | v4 namespace                                                |
+|-----------------------------------------------------------------|-------------------------------------------------------------|
+| `DCarbone\PHPFHIRGenerated\R4\PHPFHIRTypeInterface`             | `DCarbone\PHPFHIRGenerated\Types\TypeInterface`             |
 | `DCarbone\PHPFHIRGenerated\R4\PHPFHIRCommentContainerInterface` | `DCarbone\PHPFHIRGenerated\Types\CommentContainerInterface` |
-| `DCarbone\PHPFHIRGenerated\R4\PHPFHIRContainedTypeInterface` | `DCarbone\PHPFHIRGenerated\Types\ContainedTypeInterface` |
-| `DCarbone\PHPFHIRGenerated\R4\PHPFHIRResponseParser` | `DCarbone\PHPFHIRGenerated\Encoding\ResourceParser` |
+| `DCarbone\PHPFHIRGenerated\R4\PHPFHIRContainedTypeInterface`    | `DCarbone\PHPFHIRGenerated\Types\ContainedTypeInterface`    |
+| `DCarbone\PHPFHIRGenerated\R4\PHPFHIRResponseParser`            | `DCarbone\PHPFHIRGenerated\Encoding\ResourceParser`         |
 
 ---
 
@@ -123,13 +123,15 @@ No changes are required; Composer handles everything in both versions.
 
 ## Constructing Types
 
-v2 constructors accepted a single `array|null $data` argument where field names were used as keys:
+### The v2 array constructor pattern
+
+v2 constructors accepted a single `array|null $data` argument. Every field was passed by its FHIR JSON key name:
 
 ```php
-// v2 — positional array construction
+// v2
 $name = new FHIRHumanName([
     'family' => 'Smith',
-    'given'  => ['John'],
+    'given'  => ['John', 'William'],
     'use'    => 'official',
 ]);
 
@@ -140,35 +142,209 @@ $patient = new FHIRPatient([
 ]);
 ```
 
-v4 constructors use strongly-typed named arguments. PHP 8.1 named argument syntax is the natural way to call them:
+Nested types could be passed as either an already-constructed object **or** as a nested associative array, which
+the constructor would internally wrap:
 
 ```php
-// v4 — named typed arguments
+// v2 — nested array is auto-wrapped
+$patient = new FHIRPatient([
+    'id'   => 'patient-1',
+    'name' => [
+        ['family' => 'Smith', 'given' => ['John']],
+    ],
+    'address' => [
+        [
+            'use'        => 'home',
+            'line'       => ['123 Main St'],
+            'city'       => 'Springfield',
+            'state'      => 'IL',
+            'postalCode' => '62701',
+            'country'    => 'US',
+        ],
+    ],
+]);
+```
+
+### The v4 named-argument constructor pattern
+
+v4 constructors use strongly-typed named parameters. Passing a PHP scalar directly is always valid — you do
+**not** need to wrap values in primitive wrapper types manually.
+
+```php
+// v4 — named arguments, plain scalars accepted
 use DCarbone\PHPFHIRGenerated\Versions\R4\Types\FHIRElement\FHIRHumanName;
 use DCarbone\PHPFHIRGenerated\Versions\R4\Types\FHIRResource\FHIRDomainResource\FHIRPatient;
 
 $name = new FHIRHumanName(
     family: 'Smith',
-    given: ['John'],
-    use: 'official',
+    given:  ['John', 'William'],
+    use:    'official',
 );
 
 $patient = new FHIRPatient(
-    id: 'patient-1',
+    id:     'patient-1',
     active: true,
-    name: [$name],
+    name:   [$name],
 );
 ```
 
-PHP scalars (`string`, `int`, `bool`, `float`) and their corresponding primitive wrapper types are both accepted by
-v4 constructors — you do **not** need to wrap raw values in primitive types manually.
+Because v4 uses proper named parameters, you only ever have to supply the fields you actually need — there is no
+positional `null`-padding and no need to remember field ordering.
 
----
+### Scalar field types
 
-## Setter Methods
+All primitive-backed fields accept the raw PHP scalar, the primitive wrapper class, or the full element wrapper
+class. All three forms below are equivalent:
 
-v2 typed field setters and adders remain present in v4 with the same names (`setFamily()`, `addGiven()`, etc.).
-Code that uses the setter pattern rather than constructors will typically work with just a namespace change.
+```php
+use DCarbone\PHPFHIRGenerated\Versions\R4\Types\FHIRElement\FHIRHumanName;
+use DCarbone\PHPFHIRGenerated\Versions\R4\Types\FHIRElement\FHIRString;
+use DCarbone\PHPFHIRGenerated\Versions\R4\Types\FHIRStringPrimitive;
+
+// plain PHP string — simplest
+$name = new FHIRHumanName(family: 'Smith');
+
+// primitive wrapper
+$name = new FHIRHumanName(family: new FHIRStringPrimitive('Smith'));
+
+// element wrapper (useful when you also need to set extensions on the field)
+$name = new FHIRHumanName(family: new FHIRString(value: 'Smith'));
+```
+
+The same rule applies to `bool`, `int`, and `float` scalars:
+
+```php
+use DCarbone\PHPFHIRGenerated\Versions\R4\Types\FHIRResource\FHIRDomainResource\FHIRPatient;
+
+// plain bool
+$patient = new FHIRPatient(active: true);
+
+// plain int for a choice[x] field
+$patient = new FHIRPatient(multipleBirthInteger: 2);
+```
+
+### Code / enum fields
+
+v2 accepted the raw string value for code fields. v4 still accepts a plain string, but also accepts the generated
+constrained-primitive list class or the full element wrapper:
+
+```php
+use DCarbone\PHPFHIRGenerated\Versions\R4\Types\FHIRElement\FHIRAdministrativeGender;
+use DCarbone\PHPFHIRGenerated\Versions\R4\Types\FHIRCodePrimitive\FHIRAdministrativeGenderList;
+use DCarbone\PHPFHIRGenerated\Versions\R4\Types\FHIRResource\FHIRDomainResource\FHIRPatient;
+
+// v2 — raw string
+$patient = new FHIRPatient(['gender' => 'female']);
+
+// v4 — plain string (simplest, and validation behaviour is identical)
+$patient = new FHIRPatient(gender: 'female');
+
+// v4 — constrained primitive wrapper
+$patient = new FHIRPatient(gender: new FHIRAdministrativeGenderList('female'));
+
+// v4 — full element wrapper (useful when you also need to set extensions on the field)
+$patient = new FHIRPatient(gender: new FHIRAdministrativeGender(value: 'female'));
+```
+
+The `FHIRAdministrativeGenderList` class (and all other `*List` primitives) do not define named constants for
+their allowed values, and using one does not change when or how validation runs — all three forms above are
+validated identically when `_getValidationErrors()` is called.
+
+### Collection fields (multi-value)
+
+Fields that hold multiple values accept any iterable. Each element in the iterable follows the same scalar-or-wrapper
+rule described above:
+
+```php
+use DCarbone\PHPFHIRGenerated\Versions\R4\Types\FHIRElement\FHIRAddress;
+use DCarbone\PHPFHIRGenerated\Versions\R4\Types\FHIRElement\FHIRHumanName;
+use DCarbone\PHPFHIRGenerated\Versions\R4\Types\FHIRElement\FHIRIdentifier;
+use DCarbone\PHPFHIRGenerated\Versions\R4\Types\FHIRResource\FHIRDomainResource\FHIRPatient;
+
+// v2 — nested associative arrays
+$patient = new FHIRPatient([
+    'identifier' => [
+        ['system' => 'https://example.org/mrn', 'value' => 'MRN-001'],
+    ],
+    'name' => [
+        ['use' => 'official', 'family' => 'Smith', 'given' => ['John']],
+    ],
+    'address' => [
+        [
+            'use'        => 'home',
+            'line'       => ['123 Main St'],
+            'city'       => 'Springfield',
+            'state'      => 'IL',
+            'postalCode' => '62701',
+            'country'    => 'US',
+        ],
+    ],
+    'active' => true,
+]);
+
+// v4 — named arguments, nested types constructed explicitly
+$patient = new FHIRPatient(
+    active: true,
+    identifier: [
+        new FHIRIdentifier(
+            system: 'https://example.org/mrn',
+            value:  'MRN-001',
+        ),
+    ],
+    name: [
+        new FHIRHumanName(
+            use:    'official',
+            family: 'Smith',
+            given:  ['John'],
+        ),
+    ],
+    address: [
+        new FHIRAddress(
+            use:        'home',
+            line:       ['123 Main St'],
+            city:       'Springfield',
+            state:      'IL',
+            postalCode: '62701',
+            country:    'US',
+        ),
+    ],
+);
+```
+
+### Using setters instead of the constructor
+
+v2 also supported building types field-by-field with setter methods. Those setter methods still exist in v4 with
+the same names, so code that uses the setter pattern typically needs only a namespace change:
+
+```php
+// v2 — setter pattern
+$name = new FHIRHumanName();
+$name->setFamily('Smith');
+$name->addGiven('John');
+$name->setUse('official');
+
+$patient = new FHIRPatient();
+$patient->setId('patient-1');
+$patient->setActive(true);
+$patient->addName($name);
+
+// v4 — setter pattern (identical method names, just update the namespace)
+use DCarbone\PHPFHIRGenerated\Versions\R4\Types\FHIRElement\FHIRHumanName;
+use DCarbone\PHPFHIRGenerated\Versions\R4\Types\FHIRResource\FHIRDomainResource\FHIRPatient;
+
+$name = new FHIRHumanName();
+$name->setFamily('Smith');
+$name->addGiven('John');
+$name->setUse('official');
+
+$patient = new FHIRPatient();
+$patient->setId('patient-1');
+$patient->setActive(true);
+$patient->addName($name);
+```
+
+Setters are the least disruptive migration path if you have a large amount of existing construction code and want
+to limit the scope of changes.
 
 ---
 
@@ -207,7 +383,8 @@ $data = json_decode($json, true);          // associative array
 $patient = new FHIRPatient($data);
 ```
 
-v4 provides a static `jsonUnserialize()` method on every type that accepts a JSON string, `array`, or `\stdClass`:
+v4 provides a static `jsonUnserialize()` method on every type that accepts either a JSON string or a pre-decoded
+`\stdClass`:
 
 ```php
 // v4 — from a JSON string
@@ -216,14 +393,14 @@ $patient = FHIRPatient::jsonUnserialize($json);
 // v4 — from a pre-decoded \stdClass
 $patient = FHIRPatient::jsonUnserialize(json_decode($json));
 
-// v4 — from an array
-$patient = FHIRPatient::jsonUnserialize(json_decode($json, true));
-
 // v4 — with custom unserialization config
 use DCarbone\PHPFHIRGenerated\Encoding\UnserializeConfig;
 $config = new UnserializeConfig(jsonDecodeMaxDepth: 256);
 $patient = FHIRPatient::jsonUnserialize($json, $config);
 ```
+
+Note that passing an associative array (as produced by `json_decode($json, true)`) is **not** accepted —
+use either the raw JSON string or a `\stdClass` from `json_decode($json)`.
 
 ---
 
@@ -481,7 +658,7 @@ See the [Configuration](Configuration) wiki page for a full reference.
 - [ ] Update the `dcarbone/php-fhir-generated` version constraint in `composer.json` to `^4`
 - [ ] Update all `use` import statements: add `Versions\` and `Types\` path segments
 - [ ] Replace `new FHIRFoo(['field' => ...])` with `new FHIRFoo(field: ...)`
-- [ ] Replace `new FHIRFoo(json_decode($json, true))` with `FHIRFoo::jsonUnserialize($json)`
+- [ ] Replace `new FHIRFoo(json_decode($json, true))` with `FHIRFoo::jsonUnserialize($json)` or `FHIRFoo::jsonUnserialize(json_decode($json))`
 - [ ] Update `$obj->xmlSerialize()` calls — result is now a `string`, not a `SimpleXMLElement`
 - [ ] Replace `PHPFHIRResponseParser::parse()` with `ResourceParser::parse($version, $input)`
 - [ ] Replace `PHPFHIRAutoloader::init()` with `Autoloader::register()` (standalone only)
