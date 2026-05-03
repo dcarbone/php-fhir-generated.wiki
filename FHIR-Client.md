@@ -19,13 +19,13 @@ The
 [Config](https://github.com/dcarbone/php-fhir-generated/blob/main/src/DCarbone/PHPFHIRGenerated/Client/Config.php)
 class controls how the base client behaves:
 
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `address` | `string` | *(required)* | Fully qualified FHIR server address including scheme, port, and path prefix. |
-| `defaultFormat` | `SerializeFormatEnum` | `XML` | Default serialization format for requests. |
-| `defaultQueryParams` | `array` | `[]` | Base query params added to every request. May be overridden per-request. |
-| `curlOpts` | `array` | `[]` | Base cURL options added to every request. May be overridden per-request. |
-| `parseResponseHeaders` | `bool` | `true` | Whether to parse HTTP response headers. Required to detect response format. |
+| Parameter              | Type                  | Default      | Description                                                                  |
+|------------------------|-----------------------|--------------|------------------------------------------------------------------------------|
+| `address`              | `string`              | *(required)* | Fully qualified FHIR server address including scheme, port, and path prefix. |
+| `defaultFormat`        | `SerializeFormatEnum` | `XML`        | Default serialization format for requests.                                   |
+| `defaultQueryParams`   | `array`               | `[]`         | Base query params added to every request. May be overridden per-request.     |
+| `curlOpts`             | `array`               | `[]`         | Base cURL options added to every request. May be overridden per-request.     |
+| `parseResponseHeaders` | `bool`                | `true`       | Whether to parse HTTP response headers. Required to detect response format.  |
 
 ```php
 <?php
@@ -171,13 +171,13 @@ $response = $client->deleteResource($patient);
 
 The `read()` method and all write methods accept several optional parameters:
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `format` | `?SerializeFormatEnum` | Override the default format for this request. |
-| `queryParams` | `?array` | Additional query parameters for this request. |
-| `parseResponseHeaders` | `?bool` | Override header parsing for this request. |
-| `count` | `?int` | The `_count` parameter (read operations). |
-| `sort` | `?string\|SortDirectionEnum` | The `_sort` parameter (read operations). |
+| Parameter              | Type                         | Description                                   |
+|------------------------|------------------------------|-----------------------------------------------|
+| `format`               | `?SerializeFormatEnum`       | Override the default format for this request. |
+| `queryParams`          | `?array`                     | Additional query parameters for this request. |
+| `parseResponseHeaders` | `?bool`                      | Override header parsing for this request.     |
+| `count`                | `?int`                       | The `_count` parameter (read operations).     |
+| `sort`                 | `?string\|SortDirectionEnum` | The `_sort` parameter (read operations).      |
 
 ### Sort Direction
 

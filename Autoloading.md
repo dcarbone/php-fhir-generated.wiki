@@ -79,9 +79,3 @@ use DCarbone\PHPFHIRGenerated\Autoloader;
 
 Autoloader::unregister();
 ```
-
-## Mixing Autoloaders
-
-If you are using Composer but also want the built-in autoloader (e.g., during development), both can coexist.
-Composer's autoloader will typically resolve classes first. The built-in autoloader acts as a fallback.
-

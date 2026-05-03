@@ -8,14 +8,15 @@ versions, along with built-in serialization, validation, and an HTTP client.
 
 ## Supported FHIR Versions
 
-| Version | FHIR Spec |
-|---------|-----------|
-| DSTU1   | v0.x      |
-| DSTU2   | v1.x      |
-| STU3    | v3.x      |
-| R4      | v4.0      |
-| R4B     | v4.3      |
-| R5      | v5.x      |
+| Version                 | Documentation                                       |
+|-------------------------|-----------------------------------------------------|
+| DSTU1 (v0.0.82)         | [DSTU1 Docs](https://hl7.org/fhir/DSTU1/index.html) |
+| DSTU2 (v1.0.2)          | [DSTU2 Docs](https://hl7.org/fhir/DSTU2/index.html) |
+| STU3  (v3.0.2)          | [STU3 Docs](https://hl7.org/fhir/STU3/index.html)   |
+| R4    (v4.0.1)          | [R4 Docs](https://hl7.org/fhir/R4/index.html)       |
+| R4B   (v4.3.0)          | [R4B Docs](https://hl7.org/fhir/R4B/index.html)     |
+| R5    (v5.0.0)          | [R5 Docs](https://hl7.org/fhir/R5/index.html)       |
+| R6 ballot (pre-release) | [R6 Docs](https://hl7.org/fhir/R6/index.html)       |
 
 ## Requirements
 

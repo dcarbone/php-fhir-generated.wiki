@@ -118,9 +118,9 @@ See [Configuration](./Configuration) for details on configuring these options.
 
 ## Error Handling
 
-| Exception | Cause |
-|-----------|-------|
-| `\DomainException` | JSON input is missing the `resourceType` key, or JSON is malformed. |
+| Exception                   | Cause                                                                              |
+|-----------------------------|------------------------------------------------------------------------------------|
+| `\DomainException`          | JSON input is missing the `resourceType` key, or JSON is malformed.                |
 | `\UnexpectedValueException` | The `resourceType` (JSON) or root element name (XML) does not map to a known type. |
-| `\UnexpectedValueException` | String input does not start with a recognized JSON or XML character. |
+| `\UnexpectedValueException` | String input does not start with a recognized JSON or XML character.               |
 
