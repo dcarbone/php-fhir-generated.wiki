@@ -32,7 +32,7 @@ This immediately registers the autoloader via `spl_autoload_register()`.
 
 The
 [Autoloader](https://github.com/dcarbone/php-fhir-generated/blob/main/src/DCarbone/PHPFHIRGenerated/Autoloader.php)
-class uses a two-tier strategy:
+class uses a tiered, lazy strategy:
 
 ### 1. Core Class Map
 
@@ -60,6 +60,16 @@ requested.
 This means:
 - If your application only uses R4 types, only the R4 autoloader will be activated.
 - The DSTU1, DSTU2, STU3, R4B, and R5 autoloaders will never be loaded, saving memory and startup time.
+
+### 3. Lazy Profile Autoloaders
+
+Versions that ship [profiles](./Profiles) add a further tier. The version autoloader registers a
+`Profiles\ProfileAutoloader`, which handles the shared profile classes (`ProfileMap` and its interfaces) and lazily
+registers a `PackageAutoloader` for each profile package (`USCore`, `SDC`, etc.) the first time a class in that
+package's namespace is requested.
+
+Applications that never reference a profile class incur no cost for them; applications that use US Core never load
+the SDC or Xver packages.
 
 ### Registration
 

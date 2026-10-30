@@ -87,6 +87,10 @@ These methods:
 
 They throw `ClientErrorException` on cURL errors or `UnexpectedResponseCodeException` on non-200 status codes.
 
+> **Note:** `readOne*` methods always return the named base type (e.g. `FHIRPatient`) and do not perform
+> [profile resolution](./Profiles#automatic-profile-resolution). To resolve profiles from a server response, use the
+> generic `read()` below and pass the body to `ResourceParser::parse()`.
+
 ### Generic Read
 
 For more control, use the `read()` method which returns a raw `Response` object:

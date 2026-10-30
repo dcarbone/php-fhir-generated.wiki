@@ -45,6 +45,7 @@ extends `TypeInterface` and is implemented by all resource-level types. It adds:
 | `ResourceContainerTypeInterface`  | Types that can hold contained resources.                                            |
 | `ResourceIDTypeInterface`         | The type used for a resource's `id` field.                                          |
 | `CommentContainerInterface`       | Types that can hold FHIR comments (`fhir_comments`).                                |
+| `ProfileTypeInterface`            | Generated [profile](./Profiles) classes; exposes the profile URL, version, and profile-specific validation. |
 
 ## Directory Structure
 
@@ -80,6 +81,28 @@ Versions/R4/Types/
         ├── FHIRObservation.php
         ├── FHIREncounter.php
         └── ...
+```
+
+### Profiles
+
+Versions that ship generated [profiles](./Profiles) (currently R4 only) also contain a `Profiles` directory
+alongside `Types`. Profile classes extend the base type they constrain and are nested by that base type's hierarchy,
+grouped by FHIR package:
+
+```text
+Versions/R4/Profiles/
+├── ProfileMap.php                    # Canonical URL → class lookups across all packages
+├── ProfileAutoloader.php
+├── USCore/                           # hl7.fhir.us.core
+│   ├── PackageMap.php
+│   ├── PackageAutoloader.php
+│   └── FHIRResource/FHIRDomainResource/
+│       ├── USCorePatientProfile.php  # extends FHIRPatient
+│       └── ...
+├── R4Core/                           # hl7.fhir.r4.core
+├── SDC/                              # hl7.fhir.uv.sdc.r4
+├── SmartAppLaunch/                   # hl7.fhir.uv.smart-app-launch
+└── XverR5R4/                         # hl7.fhir.uv.xver-r5.r4
 ```
 
 ## Primitive Types

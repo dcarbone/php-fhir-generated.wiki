@@ -4,7 +4,8 @@ Pre-generated PHP classes for [HL7 FHIR](https://www.hl7.org/fhir/) resources, p
 [dcarbone/php-fhir](https://github.com/dcarbone/php-fhir).
 
 This library provides strongly-typed PHP models for every FHIR resource, element, and primitive across multiple FHIR
-versions, along with built-in serialization, validation, and an HTTP client.
+versions, along with built-in serialization, validation, and an HTTP client. For R4, generated classes for common
+[profile](./Profiles) packages (US Core, SDC, SMART App Launch, and more) are also included.
 
 ## Supported FHIR Versions
 
@@ -79,6 +80,7 @@ $patient = $client->readOnePatient(resourceID: 'patient-2');
 - **[FHIR Client](./FHIR-Client)** — Using the built-in HTTP client to interact with FHIR servers
 - **[Resource Parsing](./Resource-Parsing)** — Automatically parsing arbitrary FHIR responses
 - **[Validation](./Validation)** — Built-in validation rules and custom rule creation
+- **[Profiles](./Profiles)** — Generated profile classes, slice accessors, and automatic profile resolution
 - **[Type System](./Type-System)** — Understanding the type hierarchy and interfaces
 - **[Autoloading](./Autoloading)** — How class loading works with and without Composer
 

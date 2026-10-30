@@ -116,11 +116,41 @@ custom libxml options or JSON decode settings configured on the version will be 
 
 See [Configuration](./Configuration) for details on configuring these options.
 
+## Profile Resolution
+
+When `profileResolution` is set to `AUTO` on the `UnserializeConfig`, the parser inspects the resource's
+`meta.profile` and, if a declared profile matches a generated profile class for that resource type, instantiates the
+profile class instead of the base type:
+
+```php
+<?php
+
+use DCarbone\PHPFHIRGenerated\Encoding\ProfileResolutionEnum;
+use DCarbone\PHPFHIRGenerated\Encoding\ResourceParser;
+use DCarbone\PHPFHIRGenerated\Encoding\UnserializeConfig;
+use DCarbone\PHPFHIRGenerated\Versions\R4\Version;
+use DCarbone\PHPFHIRGenerated\Versions\VersionConfig;
+
+$version = new Version(new VersionConfig(
+    unserializeConfig: new UnserializeConfig(profileResolution: ProfileResolutionEnum::AUTO),
+));
+
+// Returns USCorePatientProfile if meta.profile declares the US Core Patient profile
+$patient = ResourceParser::parse($version, $json);
+```
+
+Resolution also applies to Bundle entries and contained resources. It does **not** apply to a type's own
+`jsonUnserialize()` / `xmlUnserialize()` methods or to the `VersionClient::readOne*()` methods.
+
+See [Profiles](./Profiles#automatic-profile-resolution) for the full set of options controlling unknown, ambiguous,
+version-mismatched, and violated profiles.
+
 ## Error Handling
 
-| Exception                   | Cause                                                                              |
-|-----------------------------|------------------------------------------------------------------------------------|
-| `\DomainException`          | JSON input is missing the `resourceType` key, or JSON is malformed.                |
-| `\UnexpectedValueException` | The `resourceType` (JSON) or root element name (XML) does not map to a known type. |
-| `\UnexpectedValueException` | String input does not start with a recognized JSON or XML character.               |
+| Exception                   | Cause                                                                                                   |
+|-----------------------------|---------------------------------------------------------------------------------------------------------|
+| `\DomainException`          | JSON input is missing the `resourceType` key, or JSON is malformed.                                     |
+| `\UnexpectedValueException` | The `resourceType` (JSON) or root element name (XML) does not map to a known type.                      |
+| `\UnexpectedValueException` | String input does not start with a recognized JSON or XML character.                                    |
+| `\UnexpectedValueException` | A declared profile is unknown, ambiguous, version-mismatched, or violated and the matching `onProfile*` option is `EXCEPTION`. |
 

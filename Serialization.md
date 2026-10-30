@@ -164,6 +164,10 @@ $patient = FHIRPatient::xmlUnserialize($xml, config: $config);
 
 See [Configuration](./Configuration) for full details on available options.
 
+> **Note:** Calling `jsonUnserialize()` / `xmlUnserialize()` on a type always produces that exact type. The
+> `profileResolution` options are only honoured by [`ResourceParser`](./Resource-Parsing); see
+> [Profiles](./Profiles#automatic-profile-resolution).
+
 # PHP Extensions Used
 
 | Extension                                                     | Purpose                        |

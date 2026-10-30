@@ -86,20 +86,33 @@ The
 [UnserializeConfig](https://github.com/dcarbone/php-fhir-generated/blob/main/src/DCarbone/PHPFHIRGenerated/Encoding/UnserializeConfig.php)
 class controls how JSON and XML are decoded into FHIR type instances.
 
-| Option               | Type  | Default                 | Description                                                                                                            |
-|----------------------|-------|-------------------------|------------------------------------------------------------------------------------------------------------------------|
-| `libxmlOpts`         | `int` | `LIBXML_NONET \| ...`   | Libxml option mask used when decoding XML. See [libxml constants](https://www.php.net/manual/en/libxml.constants.php). |
-| `jsonDecodeMaxDepth` | `int` | `512`                   | Maximum nesting depth for JSON decoding.                                                                               |
-| `jsonDecodeOpts`     | `int` | `JSON_BIGINT_AS_STRING` | Option mask for `json_decode()`. See [JSON constants](https://www.php.net/manual/en/json.constants.php).               |
+| Option                     | Type                                     | Default                 | Description                                                                                                            |
+|----------------------------|------------------------------------------|-------------------------|------------------------------------------------------------------------------------------------------------------------|
+| `libxmlOpts`               | `int`                                    | `LIBXML_NONET \| ...`   | Libxml option mask used when decoding XML. See [libxml constants](https://www.php.net/manual/en/libxml.constants.php). |
+| `jsonDecodeMaxDepth`       | `int`                                    | `512`                   | Maximum nesting depth for JSON decoding.                                                                               |
+| `jsonDecodeOpts`           | `int`                                    | `JSON_BIGINT_AS_STRING` | Option mask for `json_decode()`. See [JSON constants](https://www.php.net/manual/en/json.constants.php).               |
+| `profileResolution`        | `string\|ProfileResolutionEnum`          | `OFF`                   | Whether `ResourceParser` resolves resources to generated profile classes based on `meta.profile`.                       |
+| `onUnknownProfile`         | `string\|OnUnknownProfileEnum`           | `FALLBACK`              | Behaviour when a declared profile is not known: `FALLBACK` or `EXCEPTION`.                                             |
+| `onAmbiguousProfile`       | `string\|OnAmbiguousProfileEnum`         | `FIRST_DECLARED`        | Behaviour when multiple unrelated profiles are declared: `FIRST_DECLARED`, `FALLBACK`, or `EXCEPTION`.                 |
+| `onProfileVersionMismatch` | `string\|OnProfileVersionMismatchEnum`   | `IGNORE_VERSION`        | Behaviour when a declared `\|version` differs from the generated one: `IGNORE_VERSION`, `FALLBACK`, or `EXCEPTION`.     |
+| `onProfileViolation`       | `string\|OnProfileViolationEnum`         | `KEEP`                  | Behaviour when the resource fails the resolved profile's rules: `KEEP`, `FALLBACK`, or `EXCEPTION`.                    |
+
+The `profileResolution` and `onProfile*` options only take effect when unserializing through `ResourceParser` (or
+`VersionTypeMap::*UnserializeResource()`). Each accepts either the enum case or its string value. See
+[Profiles](./Profiles#automatic-profile-resolution) for a full description of each behaviour.
 
 ```php
 <?php
 
+use DCarbone\PHPFHIRGenerated\Encoding\OnProfileViolationEnum;
+use DCarbone\PHPFHIRGenerated\Encoding\ProfileResolutionEnum;
 use DCarbone\PHPFHIRGenerated\Encoding\UnserializeConfig;
 
 $config = new UnserializeConfig(
     jsonDecodeMaxDepth: 1024,
     jsonDecodeOpts: JSON_BIGINT_AS_STRING | JSON_THROW_ON_ERROR,
+    profileResolution: ProfileResolutionEnum::AUTO,
+    onProfileViolation: OnProfileViolationEnum::FALLBACK,
 );
 ```
 

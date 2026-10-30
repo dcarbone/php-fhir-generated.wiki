@@ -126,9 +126,11 @@ namespace.
 
 ### max_occurs
 
-Asserts that a given collection field has no more than the specified number of elements.
+Asserts that a given collection field has no more than the specified number of elements, or is absent when the
+maximum is `0`.
 
-The constraint is either `-1` (unlimited) or an integer `≥ 1`.
+The constraint is `-1` (unlimited) or an integer `≥ 0`. A value of `0` is only produced by
+[profiles](./Profiles) that prohibit an element.
 
 ### min_occurs
 
@@ -170,6 +172,66 @@ can result in a stack overflow when parsing large values.
 
 The expression was updated in the [R5](https://hl7.org/fhir/R5/datatypes.html#base64Binary) specification, but
 for compatibility reasons this library retains version-specific type validation constraints.
+
+## Profile Validator Rules
+
+The following rules are emitted only by generated [profile](./Profiles) classes. Profile rules are merged with the
+base type's rules so that a profile can only narrow the base: the larger `min_occurs` wins, the smaller `max_occurs`
+wins, and any other rule declared by the profile replaces the base's. Rule keys may be a field name or a dotted path
+into a child element (e.g. `identifier.system`).
+
+### choice_occurs
+
+Asserts that the number of set variants of a choice element (e.g. `value[x]`) is within bounds and that only
+allowed variants are set.
+
+The constraint is an array with `fields` (all variant names), optional `allowed` (permitted variant names), and
+optional `min` / `max` counts.
+
+### slice_occurs
+
+Asserts that the number of values in a repeating field matching each declared slice is within that slice's bounds.
+
+The constraint is a list of slices, each with `name`, `match` (a discriminator array compared with
+[`ValueMatcher::matches()`](https://github.com/dcarbone/php-fhir-generated/blob/main/src/DCarbone/PHPFHIRGenerated/Validation/ValueMatcher.php)),
+and optional `min` / `max`.
+
+### fixed_value
+
+Asserts that a field, when present, holds exactly the fixed value required by the profile.
+
+The constraint is a scalar or array compared with `ValueMatcher::equals()`.
+
+### pattern_value
+
+Asserts that a field, when present, contains at least everything in the pattern required by the profile. Additional
+properties on the value are permitted.
+
+The constraint is a scalar or array compared with `ValueMatcher::matchesEach()`.
+
+### code_binding
+
+Asserts that a `code`, `Coding`, or `CodeableConcept` field holds a code from a required value set.
+
+The constraint is a list of `[system, code]` pairs.
+
+## Validating Against a Profile
+
+In addition to `_getValidationErrors()`, profile instances expose `_getProfileValidationErrors()`, which runs only
+the rules the profile added or tightened and does not descend into child elements:
+
+```php
+<?php
+
+use DCarbone\PHPFHIRGenerated\Versions\R4\Profiles\USCore\FHIRResource\FHIRDomainResource\USCorePatientProfile;
+
+$patient = new USCorePatientProfile(id: 'patient-1');
+
+$errors = $patient->_getProfileValidationErrors();
+// ['identifier' => ['min_occurs' => '...'], 'name' => ['min_occurs' => '...']]
+```
+
+See [Profiles](./Profiles#profile-validation) for more.
 
 ## Creating Custom Validator Rules
 
