@@ -35,16 +35,16 @@ extends `TypeInterface` and is implemented by all resource-level types. It adds:
 
 ### Other Interfaces
 
-| Interface                         | Purpose                                                                             |
-|-----------------------------------|-------------------------------------------------------------------------------------|
-| `ElementTypeInterface`            | Implemented by FHIR Element types (complex types that are not resources).           |
-| `PrimitiveTypeInterface`          | Implemented by FHIR primitive types (`string`, `integer`, `boolean`, etc.).         |
-| `PrimitiveContainerTypeInterface` | Types that wrap a primitive value (e.g., `FHIRString` wraps `FHIRStringPrimitive`). |
-| `ValueContainerTypeInterface`     | Types that contain a single `value` property.                                       |
-| `ContainedTypeInterface`          | Types that may appear inside a `contained` element.                                 |
-| `ResourceContainerTypeInterface`  | Types that can hold contained resources.                                            |
-| `ResourceIDTypeInterface`         | The type used for a resource's `id` field.                                          |
-| `CommentContainerInterface`       | Types that can hold FHIR comments (`fhir_comments`).                                |
+| Interface                         | Purpose                                                                                                     |
+|-----------------------------------|-------------------------------------------------------------------------------------------------------------|
+| `ElementTypeInterface`            | Implemented by FHIR Element types (complex types that are not resources).                                   |
+| `PrimitiveTypeInterface`          | Implemented by FHIR primitive types (`string`, `integer`, `boolean`, etc.).                                 |
+| `PrimitiveContainerTypeInterface` | Types that wrap a primitive value (e.g., `FHIRString` wraps `FHIRStringPrimitive`).                         |
+| `ValueContainerTypeInterface`     | Types that contain a single `value` property.                                                               |
+| `ContainedTypeInterface`          | Types that may appear inside a `contained` element.                                                         |
+| `ResourceContainerTypeInterface`  | Types that can hold contained resources.                                                                    |
+| `ResourceIDTypeInterface`         | The type used for a resource's `id` field.                                                                  |
+| `CommentContainerInterface`       | Types that can hold FHIR comments (`fhir_comments`).                                                        |
 | `ProfileTypeInterface`            | Generated [profile](./Profiles) classes; exposes the profile URL, version, and profile-specific validation. |
 
 ## Directory Structure

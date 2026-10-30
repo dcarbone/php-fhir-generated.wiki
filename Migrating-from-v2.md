@@ -22,7 +22,7 @@ surface of the library changed.
 | JSON unserialization          | `new FHIRFoo(json_decode($json, true))`                | `FHIRFoo::jsonUnserialize($json)` or `FHIRFoo::jsonUnserialize(json_decode($json))` |
 | XML unserialization           | `FHIRFoo::xmlUnserialize($sxe)` via `SimpleXMLElement` | `FHIRFoo::xmlUnserialize($xmlString, $config)`                                      |
 | Response/resource parsing     | Per-version `PHPFHIRResponseParser`                    | Static `ResourceParser::parse(VersionInterface, $input)`                            |
-| Built-in HTTP client          | ❌ None                                                 | ✅ `VersionClient` / `Client`                                                        |
+| Built-in HTTP client          | ❌ None                                                | ✅ `VersionClient` / `Client`                                                       |
 | Validation rules API          | `_getValidationRules()`                                | `_getFHIRValidationRules()` + custom rules API                                      |
 | Constants class               | `PHPFHIRConstants` (per version)                       | `VersionConstants` (per version) + shared `Constants`                               |
 | Autoloader (standalone)       | `PHPFHIRAutoloader::init()` per version                | Single `Autoloader::register()`                                                     |

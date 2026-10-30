@@ -147,10 +147,10 @@ version-mismatched, and violated profiles.
 
 ## Error Handling
 
-| Exception                   | Cause                                                                                                   |
-|-----------------------------|---------------------------------------------------------------------------------------------------------|
-| `\DomainException`          | JSON input is missing the `resourceType` key, or JSON is malformed.                                     |
-| `\UnexpectedValueException` | The `resourceType` (JSON) or root element name (XML) does not map to a known type.                      |
-| `\UnexpectedValueException` | String input does not start with a recognized JSON or XML character.                                    |
+| Exception                   | Cause                                                                                                                          |
+|-----------------------------|--------------------------------------------------------------------------------------------------------------------------------|
+| `\DomainException`          | JSON input is missing the `resourceType` key, or JSON is malformed.                                                            |
+| `\UnexpectedValueException` | The `resourceType` (JSON) or root element name (XML) does not map to a known type.                                             |
+| `\UnexpectedValueException` | String input does not start with a recognized JSON or XML character.                                                           |
 | `\UnexpectedValueException` | A declared profile is unknown, ambiguous, version-mismatched, or violated and the matching `onProfile*` option is `EXCEPTION`. |
 

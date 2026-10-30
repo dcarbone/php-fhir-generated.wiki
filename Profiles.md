@@ -12,13 +12,13 @@ provides typed accessors for sliced elements.
 
 ## Included Packages
 
-| Directory        | FHIR Package                  | Version | Publisher                 | Classes |
-|------------------|-------------------------------|---------|---------------------------|---------|
-| `R4Core`         | `hl7.fhir.r4.core`            | 4.0.1   | HL7 Inc                   | 48      |
-| `USCore`         | `hl7.fhir.us.core`            | 9.0.0   | HL7 Cross-Group Projects  | 55      |
-| `SDC`            | `hl7.fhir.uv.sdc.r4`          | 4.0.0   | HL7 FHIR Infrastructure   | 36      |
-| `SmartAppLaunch` | `hl7.fhir.uv.smart-app-launch`| 2.2.0   | HL7 FHIR Infrastructure   | 6       |
-| `XverR5R4`       | `hl7.fhir.uv.xver-r5.r4`      | 0.1.0   | HL7 FHIR Infrastructure   | 161     |
+| Directory        | FHIR Package                   | Version | Publisher                | Classes |
+|------------------|--------------------------------|---------|--------------------------|---------|
+| `R4Core`         | `hl7.fhir.r4.core`             | 4.0.1   | HL7 Inc                  | 48      |
+| `USCore`         | `hl7.fhir.us.core`             | 9.0.0   | HL7 Cross-Group Projects | 55      |
+| `SDC`            | `hl7.fhir.uv.sdc.r4`           | 4.0.0   | HL7 FHIR Infrastructure  | 36      |
+| `SmartAppLaunch` | `hl7.fhir.uv.smart-app-launch` | 2.2.0   | HL7 FHIR Infrastructure  | 6       |
+| `XverR5R4`       | `hl7.fhir.uv.xver-r5.r4`       | 0.1.0   | HL7 FHIR Infrastructure  | 161     |
 
 Each package directory contains a `PackageMap` and `PackageAutoloader`, with profile classes nested by the hierarchy
 of the base type they constrain. For example:
@@ -70,11 +70,11 @@ class USCorePatientProfile extends FHIRPatient implements ProfileTypeInterface
 Every profile class implements
 [`ProfileTypeInterface`](https://github.com/dcarbone/php-fhir-generated/blob/main/src/DCarbone/PHPFHIRGenerated/Types/ProfileTypeInterface.php):
 
-| Method                                     | Description                                                              |
-|--------------------------------------------|--------------------------------------------------------------------------|
-| `static _getProfileUrl(): string`          | Canonical URL of the profile.                                            |
-| `static _getProfileVersion(): null\|string` | Version of the profile's package, or `null` if none.                     |
-| `_getProfileValidationErrors(): array`     | Errors from profile-added or tightened rules only. Empty if conformant.  |
+| Method                                      | Description                                                             |
+|---------------------------------------------|-------------------------------------------------------------------------|
+| `static _getProfileUrl(): string`           | Canonical URL of the profile.                                           |
+| `static _getProfileVersion(): null\|string` | Version of the profile's package, or `null` if none.                    |
+| `_getProfileValidationErrors(): array`      | Errors from profile-added or tightened rules only. Empty if conformant. |
 
 ## Constructing Profile Instances
 
@@ -188,13 +188,13 @@ Resolution applies to both JSON and XML, to the root resource, to Bundle entries
 
 ### Resolution Options
 
-| Option                     | Enum                           | Default          | Description                                                                 |
-|----------------------------|--------------------------------|------------------|-----------------------------------------------------------------------------|
-| `profileResolution`        | `ProfileResolutionEnum`        | `OFF`            | `OFF` always yields the base type. `AUTO` resolves from `meta.profile`.     |
-| `onUnknownProfile`         | `OnUnknownProfileEnum`         | `FALLBACK`       | A declared profile is not generated, or is not a profile of this resource.  |
-| `onAmbiguousProfile`       | `OnAmbiguousProfileEnum`       | `FIRST_DECLARED` | Multiple unrelated known profiles are declared.                             |
+| Option                     | Enum                           | Default          | Description                                                                   |
+|----------------------------|--------------------------------|------------------|-------------------------------------------------------------------------------|
+| `profileResolution`        | `ProfileResolutionEnum`        | `OFF`            | `OFF` always yields the base type. `AUTO` resolves from `meta.profile`.       |
+| `onUnknownProfile`         | `OnUnknownProfileEnum`         | `FALLBACK`       | A declared profile is not generated, or is not a profile of this resource.    |
+| `onAmbiguousProfile`       | `OnAmbiguousProfileEnum`       | `FIRST_DECLARED` | Multiple unrelated known profiles are declared.                               |
 | `onProfileVersionMismatch` | `OnProfileVersionMismatchEnum` | `IGNORE_VERSION` | `meta.profile` carries a `\|version` suffix differing from the generated one. |
-| `onProfileViolation`       | `OnProfileViolationEnum`       | `KEEP`           | The resolved profile's `_getProfileValidationErrors()` is non-empty.        |
+| `onProfileViolation`       | `OnProfileViolationEnum`       | `KEEP`           | The resolved profile's `_getProfileValidationErrors()` is non-empty.          |
 
 Each enum is string-backed, so configuration may use either the case or its value (e.g. `'auto'`, `'exception'`).
 
