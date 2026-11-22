@@ -5,6 +5,9 @@ This library supports serializing resources to and from JSON and XML.
 Each serialization method has its own set of configurable options that may be specified per-version. See
 [Configuration](./Configuration) for more details.
 
+Changing the encoding does not change the FHIR release. To emit R5 JSON from an R4 resource, first
+[translate the resource](./Translation), then call `json_encode()` on the result's `getResource()`.
+
 # Serializing (Encoding)
 
 Every type implements the `JsonSerializable` interface and has an `xmlSerialize` method.
@@ -175,4 +178,3 @@ See [Configuration](./Configuration) for full details on available options.
 | [json](https://www.php.net/manual/en/book.json.php)           | JSON encoding/decoding         |
 | [SimpleXML](https://www.php.net/manual/en/book.simplexml.php) | XML decoding (unserialization) |
 | [XMLWriter](https://www.php.net/manual/en/book.xmlwriter.php) | XML encoding (serialization)   |
-

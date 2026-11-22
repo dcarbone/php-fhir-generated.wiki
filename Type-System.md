@@ -38,6 +38,7 @@ extends `TypeInterface` and is implemented by all resource-level types. It adds:
 | Interface                         | Purpose                                                                                                     |
 |-----------------------------------|-------------------------------------------------------------------------------------------------------------|
 | `ElementTypeInterface`            | Implemented by FHIR Element types (complex types that are not resources).                                   |
+| `LeafTypeInterface`               | Marker extending `TypeInterface` for raw primitives and `FHIRXHTML`, which translation copies by value.     |
 | `PrimitiveTypeInterface`          | Implemented by FHIR primitive types (`string`, `integer`, `boolean`, etc.).                                 |
 | `PrimitiveContainerTypeInterface` | Types that wrap a primitive value (e.g., `FHIRString` wraps `FHIRStringPrimitive`).                         |
 | `ValueContainerTypeInterface`     | Types that contain a single `value` property.                                                               |
@@ -113,7 +114,9 @@ FHIR primitives are represented as two classes:
 2. **`FHIR{Type}`** — An element wrapper that contains the primitive value and can carry extensions and an `id`
    (e.g., `FHIRString`). Implements `PrimitiveContainerTypeInterface`.
 
-This two-class pattern allows FHIR's design where even primitive values can carry extensions.
+`PrimitiveTypeInterface` extends both `LeafTypeInterface` and `ValueContainerTypeInterface`. The wrapper is not
+a leaf: [translation](./Translation) visits its `id` and extensions as well as the primitive it holds.
+`FHIRXHTML` implements `LeafTypeInterface` directly; its markup is copied as one value.
 
 ```php
 <?php
@@ -177,6 +180,5 @@ $r4Patient = new R4Patient(id: 'r4-example');
 $r5Patient = new R5Patient(id: 'r5-example');
 ```
 
-> **Note:** The type hierarchy can change significantly between FHIR versions. Be careful when writing code that
-> targets multiple versions.
-
+The two Patients above are independent. To convert an existing R4 Patient to R5, use the
+[cross-version translator](./Translation); the classes are not interchangeable even when fields have the same name.

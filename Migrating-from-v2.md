@@ -617,10 +617,12 @@ v4 adds support for two FHIR versions that were not present in v2:
 
 | Version | FHIR spec | Namespace root                            |
 |---------|-----------|-------------------------------------------|
-| R4B     | v4.3.x    | `DCarbone\PHPFHIRGenerated\Versions\R4B\` |
-| R5      | v5.0.x    | `DCarbone\PHPFHIRGenerated\Versions\R5\`  |
+| R4B     | v4.3.0    | `DCarbone\PHPFHIRGenerated\Versions\R4B\` |
+| R5      | v5.0.0    | `DCarbone\PHPFHIRGenerated\Versions\R5\`  |
 
-Both follow exactly the same patterns as R4.
+Upgrading the PHP library does not require changing the FHIR release of your data. If you also need to move
+resources between releases, parse them using their original FHIR version and use
+[cross-version translation (beta)](./Translation) in package v4.3.1 or later.
 
 ---
 
@@ -666,4 +668,3 @@ See the [Configuration](Configuration) wiki page for a full reference.
 - [ ] Replace `_getValidationRules()` with `_getFHIRValidationRules()`
 - [ ] Review any code that calls `jsonSerialize()` directly and expects an `array` — it now returns `\stdClass`
 - [ ] Remove any `_setFHIRXMLNamespace()` calls; configure via `SerializeConfig` instead
-

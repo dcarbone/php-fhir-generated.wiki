@@ -26,8 +26,9 @@ Each version's `Types` directory contains _all_ Resource, Element, and Primitive
 
 ## Type Hierarchy
 
-Types are organized into a hierarchy based on their FHIR inheritance path. This changes, sometimes drastically,
-between FHIR versions, so you must be careful when working with multiple versions at the same time.
+Types are organized by their FHIR inheritance path, which can change between releases. Supply child objects
+from the same version as their parent. To convert a resource you already constructed for another release,
+use [cross-version translation](./Translation) rather than passing it to the target class's constructor.
 
 ## Type Constructors
 

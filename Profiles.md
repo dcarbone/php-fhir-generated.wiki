@@ -20,6 +20,10 @@ provides typed accessors for sliced elements.
 | `SmartAppLaunch` | `hl7.fhir.uv.smart-app-launch` | 2.2.0   | HL7 FHIR Infrastructure  | 6       |
 | `XverR5R4`       | `hl7.fhir.uv.xver-r5.r4`       | 0.1.0   | HL7 FHIR Infrastructure  | 161     |
 
+`XverR5R4` provides R4 **profile classes**, not an R5-to-R4 translation map. The
+[cross-version translator](./Translation) uses separate generated maps and does not resolve a target profile from
+`meta.profile`. A copied profile URL is not proof that the target resource conforms to that profile.
+
 Each package directory contains a `PackageMap` and `PackageAutoloader`, with profile classes nested by the hierarchy
 of the base type they constrain. For example:
 
@@ -159,7 +163,7 @@ Profiles introduce several rules beyond those used by base types. See
 When unserializing with
 [`ResourceParser`](./Resource-Parsing), the library can inspect a resource's `meta.profile` and instantiate the
 matching profile class instead of the base type. This is **off by default**; enable it via
-[`UnserializeConfig`](./Configuration#unserializeconfig):
+[`UnserializeConfig`](./Configuration#unserialization-configuration):
 
 ```php
 <?php

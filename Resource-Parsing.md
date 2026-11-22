@@ -3,7 +3,9 @@
 When you don't know the resource type ahead of time — for example, when processing arbitrary FHIR server responses or
 reading resources from storage — the
 [ResourceParser](https://github.com/dcarbone/php-fhir-generated/blob/main/src/DCarbone/PHPFHIRGenerated/Encoding/ResourceParser.php)
-class can automatically detect the resource type and unserialize the data.
+class can automatically detect the resource type and unserialize the data. It does **not** detect the FHIR
+release: pass the version that produced the payload. To obtain an R5 resource from R4 JSON or XML, parse it
+as R4 first, then pass the typed result to the [cross-version translator](./Translation).
 
 ## Basic Usage
 
@@ -153,4 +155,3 @@ version-mismatched, and violated profiles.
 | `\UnexpectedValueException` | The `resourceType` (JSON) or root element name (XML) does not map to a known type.                                             |
 | `\UnexpectedValueException` | String input does not start with a recognized JSON or XML character.                                                           |
 | `\UnexpectedValueException` | A declared profile is unknown, ambiguous, version-mismatched, or violated and the matching `onProfile*` option is `EXCEPTION`. |
-

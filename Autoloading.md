@@ -45,6 +45,7 @@ Core classes include:
 - `DCarbone\PHPFHIRGenerated\FHIRVersion`
 - `DCarbone\PHPFHIRGenerated\Client\*`
 - `DCarbone\PHPFHIRGenerated\Encoding\*`
+- `DCarbone\PHPFHIRGenerated\Translation\*`, including the generated `Translation\Maps\HopMap_*` classes
 - `DCarbone\PHPFHIRGenerated\Types\*`
 - `DCarbone\PHPFHIRGenerated\Validation\*`
 - `DCarbone\PHPFHIRGenerated\Versions\VersionConfig`
@@ -57,9 +58,9 @@ Each FHIR version (DSTU1, DSTU2, STU3, R4, R4B, R5) has its own autoloader class
 registered **lazily** — they are only loaded and registered when a class from that version's namespace is first
 requested.
 
-This means:
-- If your application only uses R4 types, only the R4 autoloader will be activated.
-- The DSTU1, DSTU2, STU3, R4B, and R5 autoloaders will never be loaded, saving memory and startup time.
+Constructing an R4 resource by itself only activates the R4 autoloader. [Cross-version translation](./Translation)
+may load other versions to select a route and construct intermediate and target resources; no manual registration
+is required.
 
 ### 3. Lazy Profile Autoloaders
 

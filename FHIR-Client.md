@@ -66,6 +66,10 @@ $version = new Version();
 $client = new VersionClient($baseClient, $version);
 ```
 
+Match the `VersionClient` to the FHIR release served by the endpoint. To read a Patient from an R4 server for an
+R5 application, use the R4 client to read it, then [translate the returned resource](./Translation). Changing the
+client namespace does not convert the server's response.
+
 ## Reading Resources
 
 ### Read a Single Resource by ID
@@ -272,4 +276,3 @@ The `VersionClient` accepts any `ClientInterface` implementation, so you can swa
 $myClient = new MyGuzzleClient(/* ... */);
 $versionClient = new VersionClient($myClient, new Version());
 ```
-

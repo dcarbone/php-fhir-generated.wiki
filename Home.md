@@ -6,18 +6,18 @@ Pre-generated PHP classes for [HL7 FHIR](https://www.hl7.org/fhir/) resources, p
 This library provides strongly-typed PHP models for every FHIR resource, element, and primitive across multiple FHIR
 versions, along with built-in serialization, validation, and an HTTP client. For R4, generated classes for common
 [profile](./Profiles) packages (US Core, SDC, SMART App Launch, and more) are also included.
+[Cross-version translation (beta)](./Translation) converts typed resources between the releases listed below.
 
 ## Supported FHIR Versions
 
-| Version                 | Documentation                                       |
-|-------------------------|-----------------------------------------------------|
-| DSTU1 (v0.0.82)         | [DSTU1 Docs](https://hl7.org/fhir/DSTU1/index.html) |
-| DSTU2 (v1.0.2)          | [DSTU2 Docs](https://hl7.org/fhir/DSTU2/index.html) |
-| STU3  (v3.0.2)          | [STU3 Docs](https://hl7.org/fhir/STU3/index.html)   |
-| R4    (v4.0.1)          | [R4 Docs](https://hl7.org/fhir/R4/index.html)       |
-| R4B   (v4.3.0)          | [R4B Docs](https://hl7.org/fhir/R4B/index.html)     |
-| R5    (v5.0.0)          | [R5 Docs](https://hl7.org/fhir/R5/index.html)       |
-| R6 ballot (pre-release) | [R6 Docs](https://hl7.org/fhir/R6/index.html)       |
+| Generated release | Documentation                                       |
+|-------------------|-----------------------------------------------------|
+| DSTU1 (v0.0.82)   | [DSTU1 Docs](https://hl7.org/fhir/DSTU1/index.html) |
+| DSTU2 (v1.0.2)    | [DSTU2 Docs](https://hl7.org/fhir/DSTU2/index.html) |
+| STU3 (v3.0.1)     | [STU3 Docs](https://hl7.org/fhir/STU3/index.html)   |
+| R4 (v4.0.1)       | [R4 Docs](https://hl7.org/fhir/R4/index.html)       |
+| R4B (v4.3.0)      | [R4B Docs](https://hl7.org/fhir/R4B/index.html)     |
+| R5 (v5.0.0)       | [R5 Docs](https://hl7.org/fhir/R5/index.html)       |
 
 ## Requirements
 
@@ -79,10 +79,12 @@ $patient = $client->readOnePatient(resourceID: 'patient-2');
 - **[Serialization](./Serialization)** — Encoding and decoding resources in JSON and XML
 - **[FHIR Client](./FHIR-Client)** — Using the built-in HTTP client to interact with FHIR servers
 - **[Resource Parsing](./Resource-Parsing)** — Automatically parsing arbitrary FHIR responses
+- **[Cross-Version Translation](./Translation)** — Translating typed resources, handling field loss, and understanding beta limitations
 - **[Validation](./Validation)** — Built-in validation rules and custom rule creation
 - **[Profiles](./Profiles)** — Generated profile classes, slice accessors, and automatic profile resolution
 - **[Type System](./Type-System)** — Understanding the type hierarchy and interfaces
 - **[Autoloading](./Autoloading)** — How class loading works with and without Composer
+- **[Migrating from v2](./Migrating-from-v2)** — Upgrading application code from v2 to v4 of the PHP library
 
 ## Related Projects
 

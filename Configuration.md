@@ -127,3 +127,19 @@ automatically.
 
 When using the `VersionClient` or `ResourceParser`, configuration is drawn from the `Version` object's
 `VersionConfig`.
+
+## Translation Configuration
+
+`TranslationConfig` belongs to the `Translator`, not the `VersionConfig`. For example, to reject a resource
+as soon as a populated field cannot be represented:
+
+```php
+use DCarbone\PHPFHIRGenerated\Translation\OnUnmappableFieldEnum;
+use DCarbone\PHPFHIRGenerated\Translation\TranslationConfig;
+use DCarbone\PHPFHIRGenerated\Translation\Translator;
+
+$translator = new Translator(new TranslationConfig(onUnmappableField: OnUnmappableFieldEnum::THROW));
+```
+
+`onUnmappableField` takes an enum case, not a string. See [Handling unmappable fields](./Translation#handling-unmappable-fields)
+for `EXTENSION` (the default), `DROP`, and `THROW`, and for the mapping data shipped in this package.
